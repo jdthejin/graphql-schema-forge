@@ -1,0 +1,97 @@
+type Product {
+  id: ID!
+  name: String!
+  description: String!
+  price: Float!
+  currency: String!
+  stock: Int!
+  category: Category!
+  images: [String!]!
+  reviews: [Review!]!
+  averageRating: Float
+}
+
+type Category {
+  id: ID!
+  name: String!
+  slug: String!
+  products: [Product!]!
+}
+
+type Review {
+  id: ID!
+  rating: Int!
+  comment: String
+  author: User!
+  product: Product!
+  createdAt: String!
+}
+
+type User {
+  id: ID!
+  email: String!
+  name: String!
+  orders: [Order!]!
+  cart: Cart
+}
+
+type Order {
+  id: ID!
+  user: User!
+  items: [OrderItem!]!
+  total: Float!
+  status: OrderStatus!
+  createdAt: String!
+}
+
+type OrderItem {
+  id: ID!
+  product: Product!
+  quantity: Int!
+  price: Float!
+}
+
+type Cart {
+  id: ID!
+  user: User!
+  items: [CartItem!]!
+  total: Float!
+}
+
+type CartItem {
+  id: ID!
+  product: Product!
+  quantity: Int!
+}
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+type Query {
+  products(category: ID, search: String, limit: Int, offset: Int): [Product!]!
+  product(id: ID!): Product
+  categories: [Category!]!
+  category(id: ID!): Category
+  user(id: ID!): User
+  order(id: ID!): Order
+  myOrders: [Order!]!
+  myCart: Cart
+}
+
+type Mutation {
+  addToCart(productId: ID!, quantity: Int!): Cart!
+  removeFromCart(itemId: ID!): Cart!
+  updateCartItem(itemId: ID!, quantity: Int!): Cart!
+  checkout: Order!
+  
+  createProduct(name: String!, description: String!, price: Float!, categoryId: ID!): Product!
+  updateProduct(id: ID!, name: String, description: String, price: Float): Product!
+  deleteProduct(id: ID!): Boolean!
+  
+  createReview(productId: ID!, rating: Int!, comment: String): Review!
+}

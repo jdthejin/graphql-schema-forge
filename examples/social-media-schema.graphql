@@ -1,0 +1,78 @@
+type User {
+  id: ID!
+  username: String!
+  email: String!
+  bio: String
+  avatar: String
+  followers: [User!]!
+  following: [User!]!
+  posts: [Post!]!
+  likedPosts: [Post!]!
+  createdAt: String!
+}
+
+type Post {
+  id: ID!
+  content: String!
+  author: User!
+  likes: [User!]!
+  comments: [Comment!]!
+  media: [Media!]!
+  hashtags: [String!]!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type Comment {
+  id: ID!
+  content: String!
+  author: User!
+  post: Post!
+  likes: [User!]!
+  replies: [Comment!]!
+  createdAt: String!
+}
+
+type Media {
+  id: ID!
+  url: String!
+  type: MediaType!
+  caption: String
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  GIF
+}
+
+type Query {
+  user(id: ID, username: String): User
+  users(search: String, limit: Int): [User!]!
+  post(id: ID!): Post
+  feed(limit: Int, offset: Int): [Post!]!
+  trending(limit: Int): [Post!]!
+  explore(hashtag: String): [Post!]!
+}
+
+type Mutation {
+  createPost(content: String!, mediaUrls: [String!], hashtags: [String!]): Post!
+  updatePost(id: ID!, content: String): Post!
+  deletePost(id: ID!): Boolean!
+  likePost(id: ID!): Post!
+  unlikePost(id: ID!): Post!
+  
+  createComment(postId: ID!, content: String!, parentId: ID): Comment!
+  deleteComment(id: ID!): Boolean!
+  
+  followUser(id: ID!): User!
+  unfollowUser(id: ID!): User!
+  
+  updateProfile(username: String, bio: String, avatar: String): User!
+}
+
+type Subscription {
+  postCreated(userId: ID): Post!
+  commentAdded(postId: ID!): Comment!
+  userFollowed(userId: ID!): User!
+}
